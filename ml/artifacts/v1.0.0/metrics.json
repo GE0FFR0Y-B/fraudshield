@@ -1,0 +1,213 @@
+{
+  "version": "v1.0.0",
+  "selected_model": "random_forest",
+  "selection_criterion": "PR-AUC sur la validation (jeu temporel)",
+  "decision_threshold": 0.35,
+  "trained_at": "2026-11-14T09:45:58+00:00",
+  "data": {
+    "file": "synthetic_transactions.csv",
+    "sha256": "5b249d4c41e334392b43bcb30835d10bf3f5dabef90b2b66ad9c1fbd1902b188",
+    "rows": 20000,
+    "positives": 502,
+    "positive_rate": 0.0251,
+    "split": {
+      "train": 12000,
+      "validation": 4000,
+      "test": 4000
+    },
+    "split_method": "temporel : 60 % les plus anciennes / 20 % / 20 % les plus récentes"
+  },
+  "candidates": {
+    "logistic_regression": {
+      "validation_pr_auc": 0.8717,
+      "test_pr_auc": 0.9461,
+      "test_roc_auc": 0.9922,
+      "test_at_validation_threshold": {
+        "threshold": 0.95,
+        "precision": 0.9341,
+        "recall": 0.8416,
+        "f1": 0.8854,
+        "confusion_matrix": {
+          "tn": 3893,
+          "fp": 6,
+          "fn": 16,
+          "tp": 85
+        },
+        "false_positive_rate": 0.0015
+      },
+      "test_at_alert_score_60": {
+        "threshold": 0.6,
+        "precision": 0.6178,
+        "recall": 0.9604,
+        "f1": 0.7519,
+        "confusion_matrix": {
+          "tn": 3839,
+          "fp": 60,
+          "fn": 4,
+          "tp": 97
+        },
+        "false_positive_rate": 0.0154
+      }
+    },
+    "random_forest": {
+      "validation_pr_auc": 0.9268,
+      "test_pr_auc": 0.9624,
+      "test_roc_auc": 0.9931,
+      "test_at_validation_threshold": {
+        "threshold": 0.35,
+        "precision": 0.8796,
+        "recall": 0.9406,
+        "f1": 0.9091,
+        "confusion_matrix": {
+          "tn": 3886,
+          "fp": 13,
+          "fn": 6,
+          "tp": 95
+        },
+        "false_positive_rate": 0.0033
+      },
+      "test_at_alert_score_60": {
+        "threshold": 0.6,
+        "precision": 0.9659,
+        "recall": 0.8416,
+        "f1": 0.8995,
+        "confusion_matrix": {
+          "tn": 3896,
+          "fp": 3,
+          "fn": 16,
+          "tp": 85
+        },
+        "false_positive_rate": 0.0008
+      }
+    },
+    "gradient_boosting": {
+      "validation_pr_auc": 0.9203,
+      "test_pr_auc": 0.9537,
+      "test_roc_auc": 0.9961,
+      "test_at_validation_threshold": {
+        "threshold": 0.82,
+        "precision": 0.8922,
+        "recall": 0.901,
+        "f1": 0.8966,
+        "confusion_matrix": {
+          "tn": 3888,
+          "fp": 11,
+          "fn": 10,
+          "tp": 91
+        },
+        "false_positive_rate": 0.0028
+      },
+      "test_at_alert_score_60": {
+        "threshold": 0.6,
+        "precision": 0.7805,
+        "recall": 0.9505,
+        "f1": 0.8571,
+        "confusion_matrix": {
+          "tn": 3872,
+          "fp": 27,
+          "fn": 5,
+          "tp": 96
+        },
+        "false_positive_rate": 0.0069
+      }
+    },
+    "isolation_forest_unsupervised": {
+      "test_pr_auc": 0.814,
+      "test_roc_auc": 0.9815,
+      "note": "Score d'anomalie non supervisé : candidat de comparaison, non utilisé en production."
+    }
+  },
+  "test": {
+    "threshold": 0.35,
+    "precision": 0.8796,
+    "recall": 0.9406,
+    "f1": 0.9091,
+    "confusion_matrix": {
+      "tn": 3886,
+      "fp": 13,
+      "fn": 6,
+      "tp": 95
+    },
+    "false_positive_rate": 0.0033,
+    "pr_auc": 0.9624,
+    "roc_auc": 0.9931
+  },
+  "segments_by_channel": {
+    "atm": {
+      "n": 279,
+      "positives": 4,
+      "precision": 0.6667,
+      "recall": 1.0,
+      "alert_rate": 0.0215
+    },
+    "mobile": {
+      "n": 1494,
+      "positives": 33,
+      "precision": 0.8286,
+      "recall": 0.8788,
+      "alert_rate": 0.0234
+    },
+    "pos": {
+      "n": 525,
+      "positives": 2,
+      "precision": 0.5,
+      "recall": 1.0,
+      "alert_rate": 0.0076
+    },
+    "transfer": {
+      "n": 255,
+      "positives": 0,
+      "precision": null,
+      "recall": null,
+      "alert_rate": 0.0
+    },
+    "web": {
+      "n": 1447,
+      "positives": 62,
+      "precision": 0.9524,
+      "recall": 0.9677,
+      "alert_rate": 0.0435
+    }
+  },
+  "environment": {
+    "python": "3.12.3",
+    "scikit_learn": "1.9.1",
+    "seed": 42
+  },
+  "feature_schema_version": "1.0",
+  "features": [
+    "amount_log",
+    "hour",
+    "is_night",
+    "is_weekend",
+    "tx_count_1h",
+    "tx_count_24h",
+    "sum_24h_log",
+    "time_since_prev_log",
+    "is_first_tx",
+    "amount_ratio_mean",
+    "amount_zscore",
+    "history_count",
+    "channel_new",
+    "country_new",
+    "device_new",
+    "completeness",
+    "channel_web",
+    "channel_mobile",
+    "channel_pos",
+    "channel_atm",
+    "channel_transfer",
+    "channel_api",
+    "merchant_retail",
+    "merchant_services",
+    "merchant_food",
+    "merchant_travel",
+    "merchant_electronics",
+    "merchant_utilities",
+    "merchant_other"
+  ],
+  "warnings": [
+    "Données SYNTHÉTIQUES : les performances ne préjugent pas des résultats en conditions réelles.",
+    "Le score (0-100) est un indicateur de priorisation ; ce n'est pas une probabilité calibrée de fraude."
+  ]
+}

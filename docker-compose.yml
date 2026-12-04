@@ -1,0 +1,36 @@
+# Démarrage : cp .env.example .env  (puis éditer SECRET_KEY)  &&  docker compose up --build
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: fraudshield
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?définir POSTGRES_PASSWORD dans .env}
+      POSTGRES_DB: fraudshield
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fraudshield"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      SECRET_KEY: ${SECRET_KEY:?définir SECRET_KEY dans .env (32 caractères minimum)}
+      DATABASE_URL: postgresql://fraudshield:${POSTGRES_PASSWORD}@db:5432/fraudshield
+      CORS_ORIGINS: http://localhost:8080
+      FRONTEND_URL: http://localhost:8080
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-FraudShield#2026}
+      SMTP_HOST: ${SMTP_HOST:-}
+    depends_on:
+      db: { condition: service_healthy }
+    expose: ["8000"]
+
+  frontend:
+    build: { context: ., dockerfile: frontend/Dockerfile }
+    ports: ["8080:80"]
+    depends_on: [backend]
+
+volumes:
+  pgdata:
